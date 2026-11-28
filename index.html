@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darshan Mobile</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;padding:20px}
+h1{color:#38bdf8}
+.card{background:#1e293b;padding:18px;border-radius:14px;margin:15px 0}
+input{width:90%;padding:12px;margin:7px 0;border:0;border-radius:8px}
+button{background:#0284c7;color:white;padding:12px 20px;border:0;border-radius:8px}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<h1>📱 DARSHAN MOBILE</h1>
+<p>Remote Mobile Control Panel</p>
+
+<div class="card">
+<h3>Connect Your Android</h3>
+<input id="phone" placeholder="Mobile Name">
+<input id="code" placeholder="Secure Pairing Code">
+<button onclick="connect()">Connect Mobile</button>
+<p id="status">Status: Not Connected</p>
+</div>
+
+<div class="card">
+<h3>Mobile Screen</h3>
+<p>તમારો મોબાઇલ કનેક્ટ થયા પછી સ્ક્રીન અહીં દેખાશે.</p>
+<small>Secure connection required.</small>
+</div>
+
+<script>
+function connect(){
+document.getElementById("status").innerText =
+"Status: Waiting for Android App connection...";
+}
+</script>
+</body>
+</html>
