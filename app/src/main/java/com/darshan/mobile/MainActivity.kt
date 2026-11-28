@@ -9,10 +9,9 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import java.security.SecureRandom
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var code: TextView
     private val screenCaptureRequest = 4102
