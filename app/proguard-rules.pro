@@ -1,0 +1,1 @@
+# DARSHAN MOBILE ProGuard rules
