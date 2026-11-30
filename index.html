@@ -1,42 +1,67 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="gu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Darshan Mobile</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>JARVIS • Customer Calling Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial;padding:20px}
-h1{color:#38bdf8}
-.card{background:#1e293b;padding:18px;border-radius:14px;margin:15px 0}
-input{width:90%;padding:12px;margin:7px 0;border:0;border-radius:8px}
-button{background:#0284c7;color:white;padding:12px 20px;border:0;border-radius:8px}
-small{color:#94a3b8}
-</style>
-</head>
+:root{--bg:#07111f;--panel:#101e30;--line:#243950;--cyan:#42d9ff;--muted:#91a7bd;--green:#42e0a1;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#12314a 0,transparent 35%),var(--bg);color:#eaf6ff;font:15px system-ui,Arial}
+header{padding:20px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07111fee;backdrop-filter:blur(14px);z-index:3}
+.brand{font-weight:900;letter-spacing:3px;color:var(--cyan);font-size:22px}.sub{color:var(--muted);font-size:12px}.wrap{max-width:1250px;margin:auto;padding:25px clamp(14px,3vw,32px)}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.hero h1{margin:5px 0;font-size:clamp(25px,4vw,38px)}.hero p{color:var(--muted);margin:5px 0}
+button,.btn{border:1px solid #2b526c;background:#12334a;color:#eafaff;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}button.primary{background:var(--cyan);color:#06111d;border:0}button.good{background:#123d35;border-color:#236d5b}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}.card{background:linear-gradient(145deg,#13253a,#0d1a2a);border:1px solid var(--line);border-radius:16px;padding:18px}.metric{font-size:30px;font-weight:850;margin-top:8px}.label{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select,input,select,textarea{background:#091727;border:1px solid #294158;color:#eaf6ff;padding:11px;border-radius:9px;min-width:0}input,select{width:100%}.toolbar input{flex:1;min-width:170px}
+table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #23384c}th{color:var(--muted);font-size:12px;text-transform:uppercase}td{font-size:14px}.tablewrap{overflow:auto}.pill{border-radius:30px;padding:5px 9px;font-size:11px;background:#2d2b20;color:#ffd77c}.pill.done{background:#123d35;color:#76f0c1}.actions{display:flex;gap:6px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .wide{grid-column:1/-1}.sectiontitle{margin:0 0 12px}.notice{padding:12px;border:1px solid #28536a;border-radius:10px;background:#0b2638;color:#bceeff;font-size:13px;margin:12px 0}.status{color:var(--green);font-size:12px}.danger{color:var(--red)}footer{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:430px){.grid{gap:8px}.card{padding:13px}.metric{font-size:25px}.formgrid{grid-template-columns:1fr}}
+</style></head>
 <body>
-<h1>📱 DARSHAN MOBILE</h1>
-<p>Remote Mobile Control Panel</p>
-
-<div class="card">
-<h3>Connect Your Android</h3>
-<input id="phone" placeholder="Mobile Name">
-<input id="code" placeholder="Secure Pairing Code">
-<button onclick="connect()">Connect Mobile</button>
-<p id="status">Status: Not Connected</p>
+<header><div><div class="brand">◉ J.A.R.V.I.S.</div><div class="sub">CUSTOMER CALLING & EMI COMMAND CENTER</div></div><div style="text-align:right"><div id="clock">--:--</div><div class="sub" id="date"></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="sub">WELCOME BACK • NJ HERO</div><h1>Customer Calling Desk</h1><p>ગ્રાહકોના કોલ, EMI અને રિમાઇન્ડર એક જ જગ્યાએ.</p></div><div class="toolbar"><button class="primary" id="notifyBtn">🔔 Notification ચાલુ કરો</button><button id="installBtn" hidden>＋ Install Website</button></div></section>
+<div class="grid">
+<div class="card"><div class="label">TOTAL CUSTOMERS</div><div class="metric" id="total">0</div></div>
+<div class="card"><div class="label">TODAY'S CALLS</div><div class="metric" id="today">0</div></div>
+<div class="card"><div class="label">PENDING CALLS</div><div class="metric" id="pending">0</div></div>
+<div class="card"><div class="label">CALLS DONE</div><div class="metric" id="done">0</div></div>
 </div>
-
-<div class="card">
-<h3>Mobile Screen</h3>
-<p>તમારો મોબાઇલ કનેક્ટ થયા પછી સ્ક્રીન અહીં દેખાશે.</p>
-<small>Secure connection required.</small>
-</div>
-
+<div class="layout">
+<section class="card"><h3 class="sectiontitle">📞 Customer Call List</h3><div class="toolbar"><input id="search" placeholder="નામ / મોબાઇલ / Loan Number શોધો..."><select id="filter"><option value="ALL">બધા ગ્રાહકો</option><option value="PENDING">Pending</option><option value="DONE">Done</option><option value="TODAY">આજના કોલ</option></select><button id="syncBtn">↻ Sync Sheet</button></div>
+<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Call Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"><tr><td colspan="5">હજુ ગ્રાહકો ઉમેર્યા નથી. Sheet કનેક્ટ કરો અથવા ગ્રાહક ઉમેરો.</td></tr></tbody></table></div>
+<p class="small" id="syncStatus">Demo mode • Google Sheet હજી કનેક્ટ નથી.</p></section>
+<aside>
+<div class="card"><h3 class="sectiontitle">＋ Add Call Reminder</h3><div class="formgrid">
+<input id="cname" placeholder="Customer Name"><input id="cphone" placeholder="Mobile Number" inputmode="tel">
+<input id="cloan" placeholder="Loan Number"><input id="cdate" type="date">
+<input id="ctime" type="time" value="10:00"><select id="cstatus"><option>PENDING</option><option>DONE</option></select>
+<button class="primary wide" id="addBtn">Save Reminder</button></div></div>
+<div class="card" style="margin-top:15px"><h3 class="sectiontitle">⚙ Google Sheet Connection</h3><p class="small">Apps Script Web App URL અહીં મૂકો. URL મળ્યા પછી Calling List સાથે sync થશે.</p><input id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec"><div class="toolbar"><button class="primary" id="saveUrl">Save & Connect</button><button id="clearUrl">Disconnect</button></div><div class="notice">તમારી Sheetમાં ફેરફાર કરતાં પહેલાં Google Apps Script Web App deploy કરવું જરૂરી છે. નીચેના Setup Notes જુઓ.</div></div>
+<div class="card" style="margin-top:15px"><h3 class="sectiontitle">⏰ Reminder Monitor</h3><div id="nextReminder">કોઈ Reminder બાકી નથી.</div><p class="small">Website ખુલ્લી હોય ત્યારે સમયસર notification આવશે. Website બંધ હોય ત્યારે Push માટે અલગ push-server setup જરૂરી છે.</p></div>
+</aside></div>
+<div class="card" style="margin-top:16px"><h3 class="sectiontitle">🛠 Setup Notes</h3><p class="small">1. Google Sheetમાં Extensions → Apps Script ખોલો. 2. Backend code ઉમેરો અને Deploy → New deployment → Web app પસંદ કરો. 3. Execute as: Me અને access: Anyone (અથવા તમારી સંસ્થાની policy મુજબ) રાખો. 4. મળેલો /exec URL ઉપર મૂકો. Sheetના data access માટે આ વેબ એપ URL જરૂરી છે.</p><p class="small">મોબાઇલમાં Install Website અને Notification permission આપો. Browser notification માટે website HTTPS પર હોવી જોઈએ.</p></div>
+</main><footer>JARVIS CUSTOMER MANAGER • Your data stays in your Google Sheet</footer>
 <script>
-function connect(){
-document.getElementById("status").innerText =
-"Status: Waiting for Android App connection...";
-}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let customers=JSON.parse(localStorage.getItem('jarvisCustomers')||'[]');let sheetUrl=localStorage.getItem('jarvisSheetUrl')||'';let deferredPrompt=null;
+$('sheetUrl').value=sheetUrl;
+function isoToday(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function save(){localStorage.setItem('jarvisCustomers',JSON.stringify(customers));render()}
+function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;let list=customers.filter(c=>(c.name+' '+c.phone+' '+c.loan).toLowerCase().includes(q)).filter(c=>f==='ALL'||(f==='TODAY'?c.date===isoToday():c.status===f));$('rows').innerHTML=list.length?list.map(c=>'<tr><td><b>'+esc(c.name)+'</b><div class="small">'+esc(c.loan||'')+'</div></td><td>'+esc(c.phone)+'</td><td>'+esc(c.date||'—')+' '+esc(c.time||'')+'</td><td><span class="pill '+(c.status==='DONE'?'done':'')+'">'+c.status+'</span></td><td><div class="actions"><a class="btn" href="tel:'+encodeURIComponent(c.phone)+'">📞 Call</a><button class="good" onclick="markDone(\''+c.id+'\')">✓ Done</button></div></td></tr>').join(''):'<tr><td colspan="5">કોઈ ગ્રાહક મળ્યો નથી.</td></tr>';
+$('total').textContent=customers.length;$('today').textContent=customers.filter(c=>c.date===isoToday()).length;$('pending').textContent=customers.filter(c=>c.status!=='DONE').length;$('done').textContent=customers.filter(c=>c.status==='DONE').length;
+let next=customers.filter(c=>c.status!=='DONE').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];$('nextReminder').textContent=next?next.name+' • '+next.date+' '+next.time:'કોઈ Reminder બાકી નથી.'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.markDone=async id=>{let c=customers.find(x=>x.id===id);if(!c)return;c.status='DONE';save();if(sheetUrl)await sheetCall('update',{loan:c.loan,phone:c.phone,status:'DONE'});};
+$('addBtn').onclick=()=>{let name=$('cname').value.trim(),phone=$('cphone').value.trim();if(!name||!phone){alert('Customer Name અને Mobile Number નાખો.');return}customers.push({id:String(Date.now()),name,phone,loan:$('cloan').value.trim(),date:$('cdate').value||isoToday(),time:$('ctime').value,status:$('cstatus').value});save();['cname','cphone','cloan'].forEach(x=>$(x).value='');};
+$('search').oninput=render;$('filter').onchange=render;
+$('saveUrl').onclick=async()=>{sheetUrl=$('sheetUrl').value.trim();localStorage.setItem('jarvisSheetUrl',sheetUrl);await syncSheet()};
+$('clearUrl').onclick=()=>{sheetUrl='';localStorage.removeItem('jarvisSheetUrl');$('sheetUrl').value='';$('syncStatus').textContent='Disconnected.'};
+$('syncBtn').onclick=syncSheet;
+function jsonp(params){return new Promise((resolve,reject)=>{let cb='jcb_'+Date.now()+'_'+Math.floor(Math.random()*9999),s=document.createElement('script'),timer=setTimeout(()=>{cleanup();reject(Error('Sheet connection timeout'))},15000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=d=>{cleanup();resolve(d)};s.onerror=()=>{cleanup();reject(Error('Could not connect to Apps Script'))};s.src=sheetUrl+'?'+new URLSearchParams({...params,callback:cb}).toString();document.body.appendChild(s)})}
+async function sheetCall(action,extra={}){return jsonp({action,...extra})}
+async function syncSheet(){if(!sheetUrl){$('syncStatus').textContent='પહેલાં Apps Script Web App URL ઉમેરો.';return}try{$('syncStatus').textContent='Syncing...';let data=await sheetCall('list');if(!data.ok)throw Error(data.error||'Sheet error');customers=data.customers.map((c,i)=>({id:String(c.id||c.loan||i),name:c.name||'',phone:String(c.phone||''),loan:String(c.loan||''),date:c.date||isoToday(),time:c.time||'10:00',status:String(c.status||'PENDING').toUpperCase()}));localStorage.setItem('jarvisCustomers',JSON.stringify(customers));$('syncStatus').textContent='Google Sheet synced • '+customers.length+' customers';render()}catch(e){$('syncStatus').textContent='Sync error: '+e.message}}
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('આ browser notification support કરતું નથી.');return}let p=await Notification.requestPermission();$('notifyBtn').textContent=p==='granted'?'✓ Notifications ON':'🔔 Try Notifications';if(p==='granted')new Notification('JARVIS Ready',{body:'Customer call reminders ચાલુ છે.'})};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date();customers.filter(c=>c.status!=='DONE'&&c.date===isoToday()&&c.time).forEach(c=>{let [h,m]=c.time.split(':').map(Number),key='jarvis_notified_'+c.id+'_'+c.date;if(now.getHours()===h&&now.getMinutes()===m&&!sessionStorage.getItem(key)){new Notification('JARVIS • Call Reminder',{body:c.name+' • '+c.phone,tag:key});sessionStorage.setItem(key,'1')}})}
+function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('date').textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});checkReminders()}setInterval(tick,1000);tick();render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}};
+</script></body></html>
