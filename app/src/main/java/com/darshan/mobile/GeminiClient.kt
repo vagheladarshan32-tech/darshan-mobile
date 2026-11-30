@@ -15,7 +15,7 @@ object GeminiClient {
             org.json.JSONArray().put(JSONObject().put("parts",
                 org.json.JSONArray().put(JSONObject().put("text",
                     "You are JARVIS, a helpful personal phone assistant. Reply in $language. Be concise. User says: $prompt")))))
-        val conn=(URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent").openConnection() as HttpURLConnection)
+        val conn=(URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent").openConnection() as HttpURLConnection)
         try {
             conn.requestMethod="POST"
             conn.connectTimeout=20000
